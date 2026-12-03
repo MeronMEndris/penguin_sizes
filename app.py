@@ -1,11 +1,11 @@
-from pycaret.regression import load_model, predict_model
+import pycaret.regression as reg
 import streamlit as st
 import pandas as pd
 
-model = load_model('br_penguins_size')
+model = reg.load_model('br_penguins_size')
 
 def predict(model, input_df):
-    predictions_df = predict_model(estimator=model, data=input_df)
+    predictions_df = reg.predict_model(estimator=model, data=input_df)
     predictions = predictions_df.iloc[0]['prediction_label']
     return predictions
 
